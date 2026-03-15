@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Missão Desinchar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:#f5f1e8;
+color:#3b3b2e;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:20px;
+}
+
+h1{
+font-family:'Playfair Display';
+text-align:center;
+color:#556b2f;
+}
+
+.card{
+background:#fffaf2;
+padding:22px;
+border-radius:20px;
+margin-bottom:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #e5dcc8;
+margin-top:8px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:16px;
+margin-top:12px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(135deg,#556b2f,#6b8e23);
+color:white;
+}
+
+.progress{
+height:12px;
+background:#e8e2d5;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:12px;
+background:linear-gradient(90deg,#556b2f,#c6a15b);
+width:0%;
+}
+
+.badge{
+background:#f5efe2;
+padding:10px;
+border-radius:12px;
+margin-top:8px;
+text-align:center;
+border-left:4px solid #c6a15b;
+}
+
+.ranking-item{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+border-bottom:1px solid #eee;
+}
+
+.foto{
+width:110px;
+height:110px;
+border-radius:100px;
+display:block;
+margin:auto;
+object-fit:cover;
+border:3px solid #c6a15b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 Missão Desinchar</h1>
+
+<div class="card" id="inicio">
+
+<img class="foto" src="https://i.imgur.com/2DhmtJ4.jpg">
+
+<p style="text-align:center">
+3 dias para reduzir o inchaço e ativar o metabolismo
+</p>
+
+<button onclick="mostrarCadastro()">Começar</button>
+
+</div>
+
+<div class="card" id="cadastro" style="display:none">
+
+<h3>Cadastro</h3>
+
+<input id="nome" placeholder="Seu nome">
+
+<input id="pesoInicial" type="number" placeholder="Peso inicial">
+
+<input id="abdInicial" type="number" placeholder="Medida abdominal inicial (cm)">
+
+<button onclick="entrar()">Entrar na missão</button>
+
+</div>
+
+<div id="app" style="display:none">
+
+<div class="card">
+
+<h3 id="tituloDia"></h3>
+
+<ul id="estrategiasDia"></ul>
+
+<button onclick="checkinDia()">Check-in do dia</button>
+
+<button id="btnFinalizar" onclick="finalizarMissao()" style="display:none;background:#c6a15b">
+🔥 Ver meu resultado final
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Progresso da missão</h3>
+
+<h2 id="diaMissao"></h2>
+
+<div class="progress">
+<div id="barraMissao" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Meta diária de água 💧</h3>
+
+<p id="metaAgua"></p>
+
+<p id="aguaTexto">0 ml consumidos</p>
+
+<p id="alertaAgua"></p>
+
+<button onclick="beberAgua()">Registrar 250ml</button>
+
+</div>
+
+<div class="card">
+
+<h3>Registrar peso atual</h3>
+
+<input id="pesoAtual" type="number">
+
+<button onclick="registrarPeso()">Salvar peso</button>
+
+</div>
+
+<div class="card">
+
+<h3>Registrar medida abdominal</h3>
+
+<input id="abdAtual" type="number">
+
+<button onclick="registrarAbd()">Calcular redução</button>
+
+<h2 id="resultadoAbd"></h2>
+
+</div>
+
+<div class="card">
+
+<h3>Ranking da missão</h3>
+
+<div id="ranking"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Total eliminado</h3>
+
+<h2 id="totalGlobal">0 kg</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Medalhas conquistadas</h3>
+
+<div id="medalhas"></div>
+
+</div>
+
+</div>
+
+<div id="resultadoMissao" class="card" style="display:none">
+
+<h2>🌿 Resultado da Missão</h2>
+
+<div class="badge">
+📉 Peso eliminado: <b id="resultadoPeso"></b>
+</div>
+
+<div class="badge">
+📏 Redução abdominal: <b id="resultadoBarriga"></b>
+</div>
+
+<div class="badge">
+🔥 Nível de desinchaço: <b id="nivelDesinchar"></b>
+</div>
+
+<div class="progress">
+<div id="barraResultado" class="bar"></div>
+</div>
+
+<button onclick="irTelaConversao()">
+🌿 Continuar para o protocolo completo
+</button>
+
+</div>
+
+<div id="telaFinal" class="card" style="display:none">
+
+<h2>🌿 Continue sua transformação</h2>
+
+<p>Agora começa a fase completa:</p>
+
+<h2>DESINTOX POWER</h2>
+
+<ul>
+<li>✓ eliminar até 7kg</li>
+<li>✓ desinflamar o corpo</li>
+<li>✓ reduzir barriga</li>
+<li>✓ regular intestino</li>
+</ul>
+
+<h3 id="contadorMulheres"></h3>
+
+<button onclick="irWhats()">🌿 Quero continuar</button>
+
+</div>
+
+</div>
+
+<script>
+
+let aguaConsumida=0
+let metaAgua=0
+let diaAtual=1
+let ranking=[]
+
+const estrategias={
+1:[
+"Beber água ao longo do dia",
+"Chá de gengibre com limão",
+"Evitar açúcar",
+"Caminhada 20 minutos",
+"Usar cúrcuma e pimenta preta"
+],
+2:[
+"Chá de hibisco",
+"Comer alimentos naturais",
+"Evitar ultraprocessados",
+"Alongamento",
+"Usar gengibre e canela"
+],
+3:[
+"Chá verde",
+"Refeições leves",
+"Evitar açúcar",
+"Atividade física leve",
+"Usar cúrcuma nas refeições"
+]
+}
+
+function mostrarCadastro(){
+document.getElementById("inicio").style.display="none"
+document.getElementById("cadastro").style.display="block"
+}
+
+function entrar(){
+
+let peso=document.getElementById("pesoInicial").value
+metaAgua=peso*40
+
+document.getElementById("metaAgua").innerText="Meta diária: "+metaAgua+" ml"
+
+document.getElementById("cadastro").style.display="none"
+document.getElementById("app").style.display="block"
+
+mostrarDia()
+
+}
+
+function mostrarDia(){
+
+document.getElementById("tituloDia").innerText="Dia "+diaAtual
+
+let lista=document.getElementById("estrategiasDia")
+lista.innerHTML=""
+
+estrategias[diaAtual].forEach(e=>{
+let li=document.createElement("li")
+li.innerText=e
+lista.appendChild(li)
+})
+
+document.getElementById("diaMissao").innerText="Dia "+diaAtual+" de 3"
+document.getElementById("barraMissao").style.width=(diaAtual/3)*100+"%"
+
+if(diaAtual==3){
+document.getElementById("btnFinalizar").style.display="block"
+}else{
+document.getElementById("btnFinalizar").style.display="none"
+}
+
+}
+
+function checkinDia(){
+
+ganharMedalha("Check-in Dia "+diaAtual)
+
+if(diaAtual<3){
+diaAtual++
+mostrarDia()
+}
+
+}
+
+function beberAgua(){
+
+aguaConsumida+=250
+document.getElementById("aguaTexto").innerText=aguaConsumida+" ml consumidos"
+
+let restante=metaAgua-aguaConsumida
+
+if(restante<=500 && restante>0){
+document.getElementById("alertaAgua").innerText="Faltam "+restante+" ml para sua meta 💧"
+}
+
+}
+
+function registrarPeso(){
+
+let nome=document.getElementById("nome").value
+let inicial=document.getElementById("pesoInicial").value
+let atual=document.getElementById("pesoAtual").value
+
+let perdido=inicial-atual
+
+if(perdido>0){
+
+ranking.push({nome:nome,kg:perdido})
+ranking.sort((a,b)=>b.kg-a.kg)
+
+let html=""
+ranking.forEach((p,i)=>{
+html+=`<div class="ranking-item"><span>${i+1}. ${p.nome}</span><span>${p.kg} kg</span></div>`
+})
+
+document.getElementById("ranking").innerHTML=html
+
+}
+
+}
+
+function registrarAbd(){
+
+let inicial=document.getElementById("abdInicial").value
+let atual=document.getElementById("abdAtual").value
+
+let reducao=inicial-atual
+
+if(reducao>0){
+document.getElementById("resultadoAbd").innerText="-"+reducao+" cm"
+}
+
+}
+
+function ganharMedalha(txt){
+
+let div=document.createElement("div")
+div.className="badge"
+div.innerText=txt
+document.getElementById("medalhas").appendChild(div)
+
+}
+
+function finalizarMissao(){
+
+let perdaPeso=(Math.random()*1+0.5).toFixed(1)
+let perdaAbd=(Math.random()*3+1).toFixed(1)
+
+document.getElementById("resultadoPeso").innerText=perdaPeso+" kg"
+document.getElementById("resultadoBarriga").innerText=perdaAbd+" cm"
+document.getElementById("nivelDesinchar").innerText="Moderado"
+
+document.getElementById("barraResultado").style.width="70%"
+
+document.getElementById("app").style.display="none"
+document.getElementById("resultadoMissao").style.display="block"
+
+}
+
+function irTelaConversao(){
+
+document.getElementById("resultadoMissao").style.display="none"
+document.getElementById("telaFinal").style.display="block"
+
+}
+
+let mulheres=387
+
+document.getElementById("contadorMulheres").innerText=
+"🔥 "+mulheres+" mulheres já avançaram para o Desintox Power"
+
+function irWhats(){
+
+let nome=document.getElementById("nome").value
+
+let mensagem=
+"Olá Samara! 🌿\n\n"+
+"Eu sou "+nome+" e acabei de concluir a Missão Desinchar.\n"+
+"Quero continuar no Desintox Power."
+
+let url="https://wa.me/5584988364509?text="+encodeURIComponent(mensagem)
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+</html>
